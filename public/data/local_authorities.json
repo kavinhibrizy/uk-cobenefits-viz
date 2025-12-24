@@ -1,0 +1,12 @@
+[
+  {"name": "Birmingham", "total_benefits": 125000000, "health_benefits": 85000000, "non_health_benefits": 40000000, "num_areas": 639},
+  {"name": "Leeds", "total_benefits": 98000000, "health_benefits": 67000000, "non_health_benefits": 31000000, "num_areas": 482},
+  {"name": "Manchester", "total_benefits": 112000000, "health_benefits": 76000000, "non_health_benefits": 36000000, "num_areas": 544},
+  {"name": "Liverpool", "total_benefits": 87000000, "health_benefits": 59000000, "non_health_benefits": 28000000, "num_areas": 398},
+  {"name": "Sheffield", "total_benefits": 76000000, "health_benefits": 52000000, "non_health_benefits": 24000000, "num_areas": 345},
+  {"name": "Bristol", "total_benefits": 69000000, "health_benefits": 47000000, "non_health_benefits": 22000000, "num_areas": 312},
+  {"name": "Newcastle", "total_benefits": 54000000, "health_benefits": 37000000, "non_health_benefits": 17000000, "num_areas": 267},
+  {"name": "Nottingham", "total_benefits": 48000000, "health_benefits": 33000000, "non_health_benefits": 15000000, "num_areas": 234},
+  {"name": "Leicester", "total_benefits": 52000000, "health_benefits": 36000000, "non_health_benefits": 16000000, "num_areas": 256},
+  {"name": "Cardiff", "total_benefits": 45000000, "health_benefits": 31000000, "non_health_benefits": 14000000, "num_areas": 218}
+]

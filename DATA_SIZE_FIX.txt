@@ -1,0 +1,122 @@
+⚠️ DATA FILES TOO LARGE FOR VERCEL FREE TIER
+=============================================
+
+Total Size: ~327 MB
+Vercel Limit: 100 MB (per deployment)
+
+PROBLEM FILES:
+- uk_areas.geojson: 309.54 MB ❌
+- level1.json: 16.93 MB ✅ (OK)
+
+===============================================
+SOLUTIONS:
+===============================================
+
+OPTION 1: Remove GeoJSON Map (Quick Fix)
+-----------------------------------------
+Jika map tidak terlalu penting, hapus saja:
+
+1. Comment out map di page.tsx:
+   {/* <MapComponent ... /> */}
+
+2. Delete uk_areas.geojson:
+   Remove-Item "public/data/uk_areas.geojson"
+
+3. Deploy normal ke Vercel
+
+
+OPTION 2: Use External CDN (Recommended)
+-----------------------------------------
+Host uk_areas.geojson di tempat lain:
+
+### A. GitHub Releases (Free, Simple)
+1. Upload uk_areas.geojson ke GitHub Release
+2. Get raw URL: https://github.com/USER/REPO/releases/download/v1.0/uk_areas.geojson
+3. Update dataLoader.ts:
+   ```typescript
+   export async function loadGeoJSON() {
+     const response = await fetch('https://github.com/YOUR_USERNAME/uk-cobenefits-viz/releases/download/v1.0/uk_areas.geojson');
+     return response.json();
+   }
+   ```
+
+### B. Cloudflare R2 (Free 10GB)
+1. Sign up: https://cloudflare.com/products/r2/
+2. Create bucket: "uk-cobenefits-data"
+3. Upload uk_areas.geojson
+4. Make public
+5. Get URL: https://pub-xxxxx.r2.dev/uk_areas.geojson
+6. Update dataLoader.ts URL
+
+### C. AWS S3 (Free Tier 5GB)
+1. Create S3 bucket
+2. Upload file, make public
+3. Get URL
+4. Update dataLoader.ts
+
+
+OPTION 3: Simplify GeoJSON (Best Quality)
+------------------------------------------
+Reduce geometry complexity:
+
+### Install mapshaper:
+npm install -g mapshaper
+
+### Simplify to 10% of original:
+mapshaper uk_areas.geojson -simplify 10% -o uk_areas_simple.geojson
+
+### Or more aggressive (1%):
+mapshaper uk_areas.geojson -simplify 1% -o uk_areas_simple.geojson
+
+This dapat reduce dari 309MB → 30MB atau lebih kecil!
+
+
+OPTION 4: Split by Region
+--------------------------
+Split GeoJSON per region (England, Scotland, Wales, NI)
+Load on-demand based on selected region
+
+
+OPTION 5: Upgrade Vercel Pro
+-----------------------------
+$20/month → 500MB limit
+Link: https://vercel.com/pricing
+
+
+===============================================
+RECOMMENDED SOLUTION:
+===============================================
+
+Kombinasi Option 2 (GitHub) + Option 3 (Simplify):
+
+1. Simplify GeoJSON:
+   mapshaper public/data/uk_areas.geojson -simplify 5% -o public/data/uk_areas_simple.geojson
+
+2. Upload simplified version ke GitHub Release
+
+3. Deploy ke Vercel (tanpa large file)
+
+4. Benefit: 
+   - Free ✅
+   - Fast CDN ✅
+   - Smaller file = faster map load ✅
+
+
+===============================================
+QUICK FIX COMMANDS:
+===============================================
+
+# 1. Backup original
+Copy-Item "public/data/uk_areas.geojson" "uk_areas_BACKUP.geojson"
+
+# 2. Delete from public (deploy tanpa map)
+Remove-Item "public/data/uk_areas.geojson"
+
+# 3. Deploy ke Vercel
+# (Follow DEPLOY.md)
+
+# 4. After deployed, upload backup ke GitHub Releases
+# Then update code to fetch from GitHub URL
+
+
+Need help? Ask me! 🚀
